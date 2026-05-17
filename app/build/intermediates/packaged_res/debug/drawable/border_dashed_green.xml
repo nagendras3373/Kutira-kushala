@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <stroke android:width="2dp" android:color="#2E7D32"
-        android:dashWidth="10dp" android:dashGap="6dp"/>
-    <corners android:radius="12dp"/>
-    <solid android:color="#F1F8E9"/>
-</shape>
