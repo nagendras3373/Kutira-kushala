@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/gradient_cream_bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+
+        <!-- Hero Image -->
+        <FrameLayout android:layout_width="match_parent" android:layout_height="280dp">
+            <ImageView
+                android:id="@+id/productDetailHeroImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@android:drawable/ic_menu_camera"/>
+            <View android:layout_width="match_parent" android:layout_height="match_parent"
+                android:background="@drawable/gradient_splash_background" android:alpha="0.35"/>
+            <ImageButton
+                android:id="@+id/backButton"
+                android:layout_width="44dp" android:layout_height="44dp"
+                android:layout_margin="16dp"
+                android:background="@drawable/circle_bubble"
+                android:backgroundTint="#88000000"
+                android:src="@android:drawable/ic_media_previous"
+                android:tint="@color/white"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_gravity="bottom" android:orientation="vertical" android:padding="20dp">
+                <TextView android:id="@+id/productDetailCategory"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Food Production" android:textColor="#1B5E20"
+                    android:background="#DDFFFFFF" android:paddingHorizontal="12dp"
+                    android:paddingVertical="3dp" android:textSize="12sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/productDetailName"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Product Name" android:textColor="@color/white"
+                    android:textSize="26sp" android:textStyle="bold" android:layout_marginTop="6dp"
+                    android:shadowColor="#88000000" android:shadowDx="1" android:shadowDy="1" android:shadowRadius="3"/>
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Price card -->
+        <com.google.android.material.card.MaterialCardView
+            app:cardCornerRadius="20dp" app:cardElevation="6dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_margin="16dp" android:layout_marginTop="-20dp">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="20dp" android:background="@color/white">
+
+                <!-- Stats row -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="20dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💰" android:textSize="24sp"/>
+                        <TextView android:id="@+id/productDetailPrice"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="₹120" android:textColor="#F57F17" android:textStyle="bold" android:textSize="16sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Wholesale Price" android:textColor="@color/secondaryTextColor" android:textSize="11sp"/>
+                    </LinearLayout>
+                    <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#E0E0E0"/>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📦" android:textSize="24sp"/>
+                        <TextView android:id="@+id/productDetailQty"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="300 units" android:textColor="#2E7D32" android:textStyle="bold" android:textSize="16sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="In Stock" android:textColor="@color/secondaryTextColor" android:textSize="11sp"/>
+                    </LinearLayout>
+                    <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#E0E0E0"/>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🚚" android:textSize="24sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Pan-KA" android:textColor="#795548" android:textStyle="bold" android:textSize="14sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Delivery" android:textColor="@color/secondaryTextColor" android:textSize="11sp"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F0F0F0" android:layout_marginBottom="16dp"/>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Product Description" android:textColor="#1B5E20"
+                    android:textSize="16sp" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+                <TextView android:id="@+id/productDetailDescription"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Description..." android:textColor="@color/secondaryTextColor"
+                    android:textSize="14sp" android:lineSpacingExtra="4dp" android:layout_marginBottom="16dp"/>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F0F0F0" android:layout_marginBottom="16dp"/>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="📋 Order Information" android:textColor="#1B5E20"
+                    android:textSize="16sp" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="• Minimum order quantity: 50 units\n• Bulk discount available above 200 units\n• Delivery within 5-7 business days\n• GST invoice provided"
+                    android:textColor="@color/secondaryTextColor" android:textSize="14sp"
+                    android:lineSpacingExtra="4dp" android:layout_marginBottom="20dp"/>
+
+                <Button android:id="@+id/enquireButton"
+                    android:layout_width="match_parent" android:layout_height="56dp"
+                    android:text="📞  Enquire Now"
+                    android:background="@drawable/btn_green_gradient"
+                    android:textColor="@color/white" android:textSize="15sp"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</ScrollView>

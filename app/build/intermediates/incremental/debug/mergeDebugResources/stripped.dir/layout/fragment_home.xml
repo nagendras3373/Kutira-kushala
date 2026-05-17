@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/gradient_cream_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Hero Banner -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="170dp"
+            android:background="@drawable/gradient_splash_background"
+            android:orientation="vertical"
+            android:gravity="bottom"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🌿 Kutira-Kushala"
+                android:textColor="#CCFFFFFF" android:textSize="13sp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Empower Your\nCottage Business"
+                android:textColor="@color/white" android:textSize="24sp" android:textStyle="bold"
+                android:lineSpacingExtra="2dp" android:layout_marginTop="4dp"/>
+
+        </LinearLayout>
+
+        <!-- Category chips -->
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:scrollbars="none" android:paddingHorizontal="16dp">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+                <com.google.android.material.chip.Chip android:id="@+id/chipAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🏘️ All" android:layout_marginEnd="8dp" android:checkable="true" android:checked="true" app:chipBackgroundColor="#1B5E20" android:textColor="@color/white"/>
+                <com.google.android.material.chip.Chip android:id="@+id/chipBasket" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🧺 Baskets" android:layout_marginEnd="8dp" android:checkable="true" app:chipBackgroundColor="#E8F5E9" android:textColor="#1B5E20"/>
+                <com.google.android.material.chip.Chip android:id="@+id/chipFood" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🍛 Food" android:layout_marginEnd="8dp" android:checkable="true" app:chipBackgroundColor="#FFF3E0" android:textColor="#E65100"/>
+                <com.google.android.material.chip.Chip android:id="@+id/chipHandicraft" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🎨 Crafts" android:layout_marginEnd="8dp" android:checkable="true" app:chipBackgroundColor="#FCE4EC" android:textColor="#880E4F"/>
+                <com.google.android.material.chip.Chip android:id="@+id/chipAgarbatti" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🕯️ Agarbatti" android:checkable="true" app:chipBackgroundColor="#EDE7F6" android:textColor="#4527A0"/>
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- Featured Industries -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:padding="16dp" android:paddingBottom="4dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="🏭 Featured Industries" android:textColor="#1B5E20"
+                android:textSize="18sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="See all →" android:textColor="#F57F17" android:textSize="13sp"/>
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/featuredRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="200dp"
+            android:paddingStart="16dp"
+            android:paddingBottom="8dp"
+            android:clipToPadding="false"/>
+
+        <!-- Trending Products -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:padding="16dp" android:paddingBottom="4dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="🔥 Trending Products" android:textColor="#1B5E20"
+                android:textSize="18sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="See all →" android:textColor="#F57F17" android:textSize="13sp"/>
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/trendingRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="200dp"
+            android:padding="16dp"
+            android:clipToPadding="false"/>
+
+    </LinearLayout>
+</ScrollView>

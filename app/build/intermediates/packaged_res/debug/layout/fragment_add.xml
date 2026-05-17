@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/gradient_cream_bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+
+        <!-- Header -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="➕ Add New Product"
+            android:textColor="#1B5E20" android:textSize="22sp" android:textStyle="bold"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Image Upload Box (visible dashed border) -->
+        <FrameLayout
+            android:id="@+id/imageUploadBox"
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/border_dashed_green"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/productImagePreview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:visibility="gone"/>
+
+            <LinearLayout
+                android:id="@+id/uploadPromptLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:orientation="vertical"
+                android:gravity="center">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="📷" android:textSize="40sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Tap to add product photo"
+                    android:textColor="#2E7D32" android:textSize="15sp" android:textStyle="bold"
+                    android:layout_marginTop="8dp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Camera or Gallery"
+                    android:textColor="@color/secondaryTextColor" android:textSize="13sp"
+                    android:layout_marginTop="4dp"/>
+            </LinearLayout>
+
+            <!-- Change photo overlay (shown after image selected) -->
+            <TextView
+                android:id="@+id/changePhotoLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="10dp"
+                android:background="@drawable/btn_green_gradient"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="6dp"
+                android:text="✏️ Change"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:visibility="gone"/>
+        </FrameLayout>
+
+        <!-- Product Name -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp" android:hint="Product Name"
+            app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/productNameEditText"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="text"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Description -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp" android:hint="Product Description"
+            app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/productDescEditText"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="textMultiLine" android:minLines="3"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Price & Qty -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="12dp">
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginEnd="8dp"
+                android:hint="Wholesale Price (₹)"
+                app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/productPriceEditText"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="numberDecimal"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:hint="Available Qty"
+                app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/productQtyEditText"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="number"/>
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <!-- Capacity Meter -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="📊 Capacity Meter" android:textColor="#1B5E20"
+            android:textStyle="bold" android:layout_marginBottom="8dp"/>
+        <RadioGroup android:id="@+id/capacityRadioGroup" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginBottom="20dp">
+            <RadioButton android:id="@+id/radioReady" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:checked="true"
+                android:text="✅  Ready to take orders (high capacity)"/>
+            <RadioButton android:id="@+id/radioWeek" android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🕐  Available this week (medium capacity)"/>
+            <RadioButton android:id="@+id/radioFull" android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔴  Production Full (no new orders)"/>
+        </RadioGroup>
+
+        <Button android:id="@+id/addProductButton" android:layout_width="match_parent"
+            android:layout_height="56dp" android:text="✅  Add Product"
+            android:background="@drawable/btn_green_gradient"
+            android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold"/>
+    </LinearLayout>
+</ScrollView>
